@@ -17,6 +17,7 @@ call :Install "Python.Python.3.12" "Python 3.12"
 call :Install "Happ.Happ" "Happ"
 call :Install "Docker.DockerDesktop" "Docker Desktop"
 call :Install "JohannesMillan.superProductivity" "Super Productivity"
+call :Install "7zip.7zip" "7-Zip"
 
 echo.
 echo Подготовка Office LTSC 2024 Standard...

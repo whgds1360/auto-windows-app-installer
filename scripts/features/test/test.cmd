@@ -17,6 +17,7 @@ call :Check "Python.Python.3.12" "Python 3.12"
 call :Check "Happ.Happ" "Happ"
 call :Check "Docker.DockerDesktop" "Docker Desktop"
 call :Check "JohannesMillan.superProductivity" "Super Productivity"
+call :Check "7zip.7zip" "7-Zip"
 echo.
 echo OpenServer Panel устанавливается вручную: https://ospanel.io/download/
 echo NVIDIA App, Minibin и Windhawk также устанавливаются вручную.
