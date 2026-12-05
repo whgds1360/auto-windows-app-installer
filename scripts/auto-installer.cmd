@@ -1,73 +1,45 @@
 @echo off
 chcp 65001 >nul
-
-:: ========================================================
-:: МОЙ ШЕДЕВРО СКРИПТ ДЛЯ ОБЛЕГЧЕНИЯ ЖИЗНИ                |
-:: ========================================================
-:: Назначение: Автоматическая установка набора программ   |
-::              через Windows Package Manager (winget)    |
-::              и их автоматическая настройка (в будущем  |
-:: Автор:      whgds1360                                  |
-:: ========================================================
-:: Описание:                                              |
-::   1. Проверяет права администратора                    |
-::   2. Проверяет наличие программ в репозитории          |
-::   3. Устанавливает программы через winget              |
-::   4. Настраивает Git (если установлен, пока только его)|
-::=========================================================
-
-::Проверка прав администратора через костыль
-::(Команда для отображения всех сетевый сессий, для её выполнения нужны админ права)
+setlocal
+:: Автоматическая установка и настройка программ для Windows
+set "install_status=0"
 net session >nul 2>&1
 if errorlevel 1 (
-    echo [‼️ОШИБКА‼️] Требуются права администратора!
-    goto :Exit
+    echo [ОШИБКА] Запустите установщик от имени администратора.
+    endlocal & exit /b 1
 )
-
-echo [1/3] Проверка доступности программ в репозитории...
+where winget >nul 2>&1
+if errorlevel 1 (
+    echo [ОШИБКА] WinGet не найден. Установите App Installer из Microsoft Store.
+    endlocal & exit /b 1
+)
+echo [1/3] Проверка программ в источнике WinGet...
 echo.
-
-::%~dp0 - путь до папки откуда исполняется текущий скрипт
 call "%~dp0features\test\test.cmd"
-
+if errorlevel 1 echo Некоторые пакеты не найдены или источник WinGet недоступен.
 :Choice
-if errorlevel 1 (
-    echo Обнаружены ошибки по наличию программ в репозитории!
-)
-
-set /p choice="Продолжаем установку? [yes/no]"
-if "%choice%" == "yes" goto :Continue
-if "%choice%" == "no" goto :Exit
-
-echo Неверный ввод! Введите 'yes' или 'no'.
-pause
+set "choice="
+set /p "choice=Продолжить установку? [yes/no] "
+if /i "%choice%"=="yes" goto :Continue
+if /i "%choice%"=="no" goto :Finish
+echo Введите yes или no.
 goto :Choice
-
 :Continue
-echo [2/3] Установка программ через winget...
 echo.
-
+echo [2/3] Установка программ через WinGet...
 call "%~dp0features\install\install.cmd"
-
-if errorlevel 1 (
-    echo Обнаружены ошибки при установке программ!
-)
-
-echo Этап установки завершен!
+if errorlevel 1 set "install_status=1"
 echo.
-
-:Backup
-echo [3/3] Восстановление настроек Git...
-echo.
-
+echo [3/3] Настройка Git...
 call "%~dp0features\config\git-backup.cmd"
-
+if errorlevel 1 set "install_status=1"
 echo.
-
-echo Восстановление завершено! Перезагрузите компьютер для применения некоторых изменений.
+if "%install_status%"=="0" (
+    echo Установка и настройка завершены.
+) else (
+    echo Завершение с ошибками. Проверьте сообщения выше.
+)
+echo Для Docker Desktop может потребоваться перезагрузка Windows.
 pause
-
-goto :Exit
-
-:Exit
-exit /b 0
+:Finish
+endlocal & exit /b %install_status%
