@@ -1,64 +1,30 @@
-:: Назначение: Устанавливает программы
-
-set install_errors=0
-
-winget install --id Zen-Team.Zen-Browser -e --silent
+@echo off
+setlocal
+set "install_errors=0"
+where winget >nul 2>&1
 if errorlevel 1 (
-    echo Не удалось установить Zen browser
-    set /a install_errors+=1
+    echo [ОШИБКА] WinGet не найден.
+    endlocal & exit /b 1
 )
-
-winget install --id Discord.Discord -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Discord
-    set /a install_errors+=1
-)
-
-winget install --id Git.Git -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Git
-    set /a install_errors+=1
-)
-
-winget install --id Valve.Steam -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Steam
-    set /a install_errors+=1
-)
-
-winget install --id Telegram.TelegramDesktop -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Telegram
-    set /a install_errors+=1
-)
-
-winget install --id Microsoft.VisualStudioCode -e --silent
-if errorlevel 1 (
-    echo Не удалось установить VSC
-    set /a install_errors+=1
-)
-
-winget install --id winget install Microsoft.DotNet.SDK.10 -e --silent
-if errorlevel 1 (
-    echo Не удалось установить SDK 10
-    set /a install_errors+=1
-)
-
-winget install --id Python.Python.3.12 -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Python 3.12
-    set /a install_errors+=1
-)
-
-winget install --id Amnezia.AmneziaWG -e --silent
-if errorlevel 1 (
-    echo Не удалось установить AmneziaWG
-    set /a install_errors+=1
-)
-
-:Exit
+call :Install "Zen-Team.Zen-Browser" "Zen Browser"
+call :Install "Discord.Discord" "Discord"
+call :Install "Git.Git" "Git"
+call :Install "Valve.Steam" "Steam"
+call :Install "Telegram.TelegramDesktop" "Telegram Desktop"
+call :Install "Microsoft.VisualStudioCode" "Visual Studio Code"
+call :Install "Microsoft.DotNet.SDK.10" ".NET SDK 10"
+call :Install "Python.Python.3.12" "Python 3.12"
+call :Install "Happ.Happ" "Happ"
+call :Install "Docker.DockerDesktop" "Docker Desktop"
 if %install_errors% GTR 0 (
-    exit /b 1
-) else (
-    exit /b 0
+    endlocal & exit /b 1
 )
+endlocal & exit /b 0
+:Install
+echo Установка %~2...
+winget install --id "%~1" --exact --source winget --silent --accept-package-agreements --accept-source-agreements
+if errorlevel 1 (
+    echo [ОШИБКА] Не удалось установить %~2.
+    set /a install_errors+=1
+)
+exit /b 0
