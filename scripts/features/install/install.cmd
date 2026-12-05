@@ -16,6 +16,12 @@ call :Install "Microsoft.DotNet.SDK.10" ".NET SDK 10"
 call :Install "Python.Python.3.12" "Python 3.12"
 call :Install "Happ.Happ" "Happ"
 call :Install "Docker.DockerDesktop" "Docker Desktop"
+
+echo.
+echo Подготовка Office LTSC 2024 Standard...
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0office-ltsc-2024.ps1"
+if errorlevel 1 set /a install_errors+=1
+
 if %install_errors% GTR 0 (
     endlocal & exit /b 1
 )

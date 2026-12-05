@@ -18,6 +18,8 @@ echo.
 call "%~dp0features\test\test.cmd"
 if errorlevel 1 echo Некоторые пакеты не найдены или источник WinGet недоступен.
 :Choice
+echo Установщик скачает Office LTSC 2024 Standard и удалит прежние версии Office, если они есть.
+echo Очистка прежнего Office может затронуть Visio и Project. Сохраните документы и закройте Office.
 set "choice="
 set /p "choice=Продолжить установку? [yes/no] "
 if /i "%choice%"=="yes" goto :Continue
@@ -26,7 +28,7 @@ echo Введите yes или no.
 goto :Choice
 :Continue
 echo.
-echo [2/3] Установка программ через WinGet...
+echo [2/3] Установка программ и подготовка Office...
 call "%~dp0features\install\install.cmd"
 if errorlevel 1 set "install_status=1"
 echo.
