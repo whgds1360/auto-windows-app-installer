@@ -16,6 +16,7 @@ call :Check "Microsoft.DotNet.SDK.10" ".NET SDK 10"
 call :Check "Python.Python.3.12" "Python 3.12"
 call :Check "Happ.Happ" "Happ"
 call :Check "Docker.DockerDesktop" "Docker Desktop"
+call :Check "JohannesMillan.superProductivity" "Super Productivity"
 echo.
 echo OpenServer Panel устанавливается вручную: https://ospanel.io/download/
 echo NVIDIA App, Minibin и Windhawk также устанавливаются вручную.

@@ -16,6 +16,7 @@ call :Install "Microsoft.DotNet.SDK.10" ".NET SDK 10"
 call :Install "Python.Python.3.12" "Python 3.12"
 call :Install "Happ.Happ" "Happ"
 call :Install "Docker.DockerDesktop" "Docker Desktop"
+call :Install "JohannesMillan.superProductivity" "Super Productivity"
 
 echo.
 echo Подготовка Office LTSC 2024 Standard...
