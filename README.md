@@ -23,7 +23,7 @@
 
 После загрузки сценарий удаляет пакеты Office Desktop и Office Hub из Microsoft Store, а затем очищает найденные прежние настольные версии Office. Очистка может затронуть Visio и Project. Если уже установлен Office LTSC 2024 Standard, очистка настольного Office пропускается. [Документация Microsoft Get Help](https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-office-uninstall)
 
-После удаления перезагрузи компьютер. Для установки LTSC открой командную строку от имени администратора в папке дистрибутива и выполни `setup.exe /configure configuration.xml`. Для активации потребуется корпоративная лицензия Office LTSC 2024 Standard.
+После удаления перезагрузи компьютер. Для установки LTSC открой командную строку от имени администратора в папке дистрибутива и выполни `setup.exe /configure configuration.xml`.
 
 ## Устанавливаются вручную
 
