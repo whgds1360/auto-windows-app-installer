@@ -18,10 +18,13 @@ chcp 65001 >nul
 
 ::Проверка прав администратора через костыль
 ::(Команда для отображения всех сетевый сессий, для её выполнения нужны админ права)
+
+set errors=0
+
 net session >nul 2>&1
 if errorlevel 1 (
     echo [‼️ОШИБКА‼️] Требуются права администратора!
-    goto :Exit
+    exit 1
 )
 
 echo [1/3] Проверка доступности программ в репозитории...
@@ -36,8 +39,8 @@ if errorlevel 1 (
 )
 
 set /p choice="Продолжаем установку? [yes/no]"
-if "%choice%" == "yes" goto :Continue
-if "%choice%" == "no" goto :Exit
+if /i "%choice%" == "yes" goto :Continue
+if /i "%choice%" == "no" goto exit 0
 
 echo Неверный ввод! Введите 'yes' или 'no'.
 pause
@@ -56,7 +59,6 @@ if errorlevel 1 (
 echo Этап установки завершен!
 echo.
 
-:Backup
 echo [3/3] Восстановление настроек Git...
 echo.
 
@@ -64,10 +66,7 @@ call "%~dp0features\config\git-backup.cmd"
 
 echo.
 
-echo Восстановление завершено! Перезагрузите компьютер для применения некоторых изменений.
+echo Восстановление завершено! Ребутни Пекарню свою не забудь!.
 pause
 
-goto :Exit
-
-:Exit
-exit /b 0
+exit 0
