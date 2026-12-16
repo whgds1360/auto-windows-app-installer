@@ -1,60 +1,38 @@
-:: Назначение: Устанавливает программы
+:: Назначение: Устанавливает великие богоподобные программы
 
 set install_errors=0
 
-winget install --id Zen-Team.Zen-Browser -e --silent
+call :InstallWinget "Zen-Team.Zen-Browser" "Zen Browser"
+call :InstallWinget "Discord.Discord" "Discord"
+call :InstallWinget "Git.Git" "Git"
+call :InstallWinget "Valve.Steam" "Steam"
+call :InstallWinget "Telegram.TelegramDesktop" "Telegram Desktop"
+call :InstallWinget "Microsoft.VisualStudioCode" "Visual Studio Code"
+call :InstallWinget "Microsoft.DotNet.SDK.10" ".NET SDK 10"
+call :InstallWinget "Python.Python.3.12" "Python 3.12"
+call :InstallWinget "Happ.Happ" "Happ"
+call :InstallWinget "Docker.DockerDesktop" "Docker Desktop"
+call :InstallWinget "JohannesMillan.superProductivity" "Super Productivity"
+call :InstallWinget "7zip.7zip" "7-Zip"
+call :InstallWinget "Guru3D.Afterburner" "Msi Afterburner"
+call :InstallWinget "ZeroTier.ZeroTierOne" "ZeroTierOne"
+call :InstallMicStore "XP8CLZL93F5Z4P" "Nvidia App"
+
+:InstallWinget
+winget install --id %1 -e --silent
 if errorlevel 1 (
-    echo Не удалось установить Zen browser
+    echo Не удалось установить %2
     set /a install_errors+=1
 )
 
-winget install --id Discord.Discord -e --silent
+:InstallMicStore
+winget install --id %1 -e --source msstore --silent --accept-package-agreements --accept-source-agreements
 if errorlevel 1 (
-    echo Не удалось установить Discord
+    echo Не удалось установить %2
     set /a install_errors+=1
 )
 
-winget install --id Git.Git -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Git
-    set /a install_errors+=1
-)
-
-winget install --id Valve.Steam -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Steam
-    set /a install_errors+=1
-)
-
-winget install --id Telegram.TelegramDesktop -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Telegram
-    set /a install_errors+=1
-)
-
-winget install --id Microsoft.VisualStudioCode -e --silent
-if errorlevel 1 (
-    echo Не удалось установить VSC
-    set /a install_errors+=1
-)
-
-winget install --id winget install Microsoft.DotNet.SDK.10 -e --silent
-if errorlevel 1 (
-    echo Не удалось установить SDK 10
-    set /a install_errors+=1
-)
-
-winget install --id Python.Python.3.12 -e --silent
-if errorlevel 1 (
-    echo Не удалось установить Python 3.12
-    set /a install_errors+=1
-)
-
-winget install --id Amnezia.AmneziaWG -e --silent
-if errorlevel 1 (
-    echo Не удалось установить AmneziaWG
-    set /a install_errors+=1
-)
+goto :Exit
 
 :Exit
 if %install_errors% GTR 0 (
