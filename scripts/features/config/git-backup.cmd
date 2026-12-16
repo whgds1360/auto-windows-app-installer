@@ -10,8 +10,9 @@ if exist "C:\Program Files\Git\bin\git.exe" (
 ) else (
     set /a backup_errors+=1
     echo ОШИБКА: Git не найден в C:\Program Files\Git\bin\git.exe
-    echo Проверьте, что установка прошла успешно.
 )
+
+goto :Exit
 
 :Exit
 if %backup_errors% GTR 0 (
