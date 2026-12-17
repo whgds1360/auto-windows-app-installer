@@ -18,7 +18,7 @@ call :Check "Guru3D.Afterburner" "Msi Afterburner"
 call :Check "ZeroTier.ZeroTierOne" "ZeroTierOne"
 call :Check "XP8CLZL93F5Z4P" "Nvidia App"
 
-echo Напоминаю Minibin и Windhawk качаешь сам!
+echo Напоминаю Minibin, Windhawk и OpenServer качаешь сам!
 echo.
 
 goto :Exit
